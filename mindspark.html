@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindspark Registration</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0d0d0d;
+  color: #f0f0f0;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  width: 95%;
+  margin: auto;
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px magenta;
+  font-size: 2rem;
+}
+h3 { 
+  margin-top: 20px; 
+  color: magenta; 
+  font-size: 1.2rem; 
+}
+label { 
+  display: block; 
+  margin-top: 12px; 
+  font-weight: bold; 
+  font-size: 0.95rem; 
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #262626;
+  color: white;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+input[type="submit"] {
+  background: magenta;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 25px;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  width: 100%;
+}
+input[type="submit"]:hover { 
+  background: #ff33cc; 
+}
+.successMessage {
+  display: none;
+  text-align: center;
+  background-color: #28a745;
+  color: #fff;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+.whatsapp {
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+.whatsapp a {
+  color: magenta;
+  text-decoration: none;
+  font-weight: bold;
+}
+.whatsapp a:hover { color: #ff66ff; }
+.member {
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: rgba(255,0,255,0.05);
+}
+
+/* Responsive for tablets */
+@media (max-width: 768px) {
+  h1 { font-size: 1.8rem; }
+  h3 { font-size: 1.1rem; }
+  label { font-size: 0.9rem; }
+  input, select { font-size: 14px; padding: 8px; }
+  input[type="submit"] { font-size: 15px; padding: 10px; }
+  .container { padding: 20px; }
+}
+
+/* Responsive for mobiles */
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  h3 { font-size: 1rem; }
+  label { font-size: 0.85rem; }
+  input, select { font-size: 13px; padding: 7px; }
+  input[type="submit"] { font-size: 14px; padding: 9px; }
+  .container { padding: 15px; }
+  .whatsapp { font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Mindspark Registration</h1>
+  <form id="regForm">
+
+    <!-- Member 1 -->
+    <div class="member">
+      <h3>Member 1 Details</h3>
+      <label>Full Name</label>
+      <input type="text" id="name1" name="name1" required>
+      <label>Register Number</label>
+      <input type="text" id="regno1" name="regno1" required>
+      <label>Department</label>
+      <select id="dept1" name="dept1" required>
+        <option value="">--Select Department--</option>
+        <option>ECE</option><option>CSE</option><option>EEE</option>
+        <option>IT</option><option>CIVIL</option><option>MECH</option>
+      </select>
+      <label>Year</label>
+      <select id="year1" name="year1" required>
+        <option value="">--Select Year--</option>
+        <option>I</option><option>II</option><option>III</option><option>IV</option>
+      </select>
+      <label>Email</label>
+      <input type="email" id="email1" name="email1" required>
+      <label>Phone Number</label>
+      <input type="tel" id="phone1" name="phone1" required>
+    </div>
+
+    <!-- Member 2 -->
+    <div class="member">
+      <h3>Member 2 Details</h3>
+      <label>Full Name</label>
+      <input type="text" id="name2" name="name2" required>
+      <label>Register Number</label>
+      <input type="text" id="regno2" name="regno2" required>
+      <label>Department</label>
+      <select id="dept2" name="dept2" required>
+        <option value="">--Select Department--</option>
+        <option>ECE</option><option>CSE</option><option>EEE</option>
+        <option>IT</option><option>CIVIL</option><option>MECH</option>
+      </select>
+      <label>Year</label>
+      <select id="year2" name="year2" required>
+        <option value="">--Select Year--</option>
+        <option>I</option><option>II</option><option>III</option><option>IV</option>
+      </select>
+      <label>Email</label>
+      <input type="email" id="email2" name="email2" required>
+      <label>Phone Number</label>
+      <input type="tel" id="phone2" name="phone2" required>
+    </div>
+
+    <!-- Member 3 -->
+    <div class="member">
+      <h3>Member 3 Details</h3>
+      <label>Full Name</label>
+      <input type="text" id="name3" name="name3" required>
+      <label>Register Number</label>
+      <input type="text" id="regno3" name="regno3" required>
+      <label>Department</label>
+      <select id="dept3" name="dept3" required>
+        <option value="">--Select Department--</option>
+        <option>ECE</option><option>CSE</option><option>EEE</option>
+        <option>IT</option><option>CIVIL</option><option>MECH</option>
+      </select>
+      <label>Year</label>
+      <select id="year3" name="year3" required>
+        <option value="">--Select Year--</option>
+        <option>I</option><option>II</option><option>III</option><option>IV</option>
+      </select>
+      <label>Email</label>
+      <input type="email" id="email3" name="email3" required>
+      <label>Phone Number</label>
+      <input type="tel" id="phone3" name="phone3" required>
+    </div>
+
+    <!-- Member 4 -->
+    <div class="member">
+      <h3>Member 4 Details</h3>
+      <label>Full Name</label>
+      <input type="text" id="name4" name="name4" required>
+      <label>Register Number</label>
+      <input type="text" id="regno4" name="regno4" required>
+      <label>Department</label>
+      <select id="dept4" name="dept4" required>
+        <option value="">--Select Department--</option>
+        <option>ECE</option><option>CSE</option><option>EEE</option>
+        <option>IT</option><option>CIVIL</option><option>MECH</option>
+      </select>
+      <label>Year</label>
+      <select id="year4" name="year4" required>
+        <option value="">--Select Year--</option>
+        <option>I</option><option>II</option><option>III</option><option>IV</option>
+      </select>
+      <label>Email</label>
+      <input type="email" id="email4" name="email4" required>
+      <label>Phone Number</label>
+      <input type="tel" id="phone4" name="phone4" required>
+    </div>
+
+    <input type="submit" value="Register">
+    <div class="successMessage" id="successMessage">✅ Registration submitted successfully!</div>
+  </form>
+
+  <div class="whatsapp">
+    👉 Join our WhatsApp Group here:  
+    <a href="https://chat.whatsapp.com/KLXynf1g8gu3a0occOHlaW?mode=ac_t" target="_blank">Click to Join</a>
+    <br>
+    📄 To know the rules, click here:  
+    <a href="https://drive.google.com/file/d/1knSDPG3pzEtXU7Nj7Ge0Kq8Iiht6DuDP/view?usp=drivesdk" target="_blank">View Rules</a>
+  </div>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbyLQp-MuBV5Ydfd25vtX1FoES4sAfalKr3Od4yTZtGtgO5KusUkM1vcuspxG2_MY4UYNw/exec"; // Replace with your deployed Apps Script URL
+const regForm = document.getElementById("regForm");
+const successMessage = document.getElementById("successMessage");
+
+regForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // Validate register numbers and phone numbers
+  for (let i = 1; i <= 4; i++) {
+    const reg = document.getElementById("regno"+i).value.trim();
+    const phone = document.getElementById("phone"+i).value.trim();
+    if (reg.length !== 12) {
+      alert(`❌ Member ${i} Register Number must be 12 characters`);
+      return;
+    }
+    if (!/^[0-9]{10}$/.test(phone)) {
+      alert(`❌ Member ${i} Phone Number must be 10 digits`);
+      return;
+    }
+  }
+
+  const formData = new FormData(regForm);
+
+  fetch(scriptURL, { method: "POST", body: formData })
+    .then(response => response.text())
+    .then(text => {
+      if(text === "Success") {
+        successMessage.style.display = "block";
+        regForm.reset();
+        setTimeout(() => { successMessage.style.display = "none"; }, 3000);
+      } else {
+        alert("⚠️ Submission failed: " + text);
+      }
+    })
+    .catch(error => {
+      alert("⚠️ Submission failed: " + error.message);
+    });
+});
+</script>
+
+</body>
+</html>

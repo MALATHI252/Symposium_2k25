@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qubitron v25 - Registration</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Times New Roman", serif;
+      background: linear-gradient(135deg, rgba(10, 10, 63, 0.9), rgba(26, 10, 63, 0.9)),
+                  url("https://malathi252.github.io/Sympo_Qubitron_25/index.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-top: 30px;
+      letter-spacing: 2px;
+      animation: fadeInDown 1.5s ease-out;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      color: #ffd700;
+      text-shadow: 0 0 12px #ffd700;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .highlight {
+      color: #33cccc;
+      font-weight: bold;
+      font-size: 1.2rem;
+      animation: fadeIn 2.2s ease-out;
+    }
+
+    p {
+      animation: fadeIn 2.5s ease-out;
+    }
+
+    /* 🚫 Registration Closed Box */
+    .closed-box {
+      margin: 40px auto;
+      max-width: 500px;
+      padding: 30px;
+      background: rgba(60, 0, 0, 0.85);
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ff4d4d;
+      animation: fadeInUp 2s ease-out, pulseRed 2s infinite;
+    }
+
+    .closed-sub {
+      font-size: 1rem;
+      color: #ffcccc;
+      margin-top: 10px;
+      display: block;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #33cccc;
+      font-family: "Times New Roman", serif;
+      animation: fadeIn 3s ease-out;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
+      50% { box-shadow: 0 0 30px rgba(255, 0, 0, 1); }
+      100% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
+    }
+  </style>
+</head>
+<body>
+  <h1>UNIVERSITY COLLEGE OF ENGINEERING NAGERCOIL</h1>
+  <p>DEPARTMENT OF ELECTRONICS AND COMMUNICATION ENGINEERING</p>
+  <h2>Qubitron v25</h2>
+  <p class="highlight">INTERDEPARTMENTAL TECHNICAL SYMPOSIUM</p>
+  <p>Student Registration Portal</p>
+
+  <!-- 🚫 Registration Closed Message -->
+  <div class="closed-box">
+    🚫 Registration Closed 🚫
+    <span class="closed-sub">Thank you for your interest. See you at the event!</span>
+  </div>
+
+  <footer>© Qubitron v25 | Department of ECE</footer>
+</body>
+</html>

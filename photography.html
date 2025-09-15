@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography Contest Registration</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0d0d0d;
+  color: #f0f0f0;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  width: 95%;
+  margin: auto;
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px cyan;
+  font-size: 2rem;
+}
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #262626;
+  color: white;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+input[type="submit"] {
+  background: cyan;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 25px;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  width: 100%;
+}
+input[type="submit"]:hover {
+  background: #33ffff;
+}
+.links {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+.links a {
+  color: cyan;
+  text-decoration: none;
+  font-weight: bold;
+}
+.links a:hover {
+  color: #66ffff;
+}
+#successMessage {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #28a745;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Tablet view */
+@media (max-width: 768px) {
+  h1 { font-size: 1.8rem; }
+  label { font-size: 0.95rem; }
+  input, select { font-size: 14px; padding: 9px; }
+  input[type="submit"] { font-size: 15px; padding: 10px; }
+}
+/* Mobile view */
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  label { font-size: 0.9rem; }
+  input, select { font-size: 13px; padding: 8px; }
+  input[type="submit"] { font-size: 14px; padding: 9px; }
+  .links { font-size: 0.85rem; }
+  .container { padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Photography Contest Registration</h1>
+  <form id="registration-form">
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="regno">Register Number</label>
+    <input type="text" id="regno" name="regno" required>
+
+    <label for="dept">Department</label>
+    <select id="dept" name="dept" required>
+      <option value="">--Select Department--</option>
+      <option>ECE</option>
+      <option>CSE</option>
+      <option>EEE</option>
+      <option>IT</option>
+      <option>CIVIL</option>
+      <option>MECH</option>
+    </select>
+
+    <label for="year">Year</label>
+    <select id="year" name="year" required>
+      <option value="">--Select Year--</option>
+      <option>I</option>
+      <option>II</option>
+      <option>III</option>
+      <option>IV</option>
+    </select>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" required>
+
+    <input type="submit" value="Register">
+    <div id="successMessage">✅ Registration submitted successfully!</div>
+  </form>
+
+  <div class="links">
+    👉 Join our WhatsApp Group here:  
+    <a href="https://chat.whatsapp.com/JnC0NRaGgRQJrAqJSpNrpC?mode=ac_t" target="_blank">Click to Join</a>
+  </div>
+  <div class="links">
+    📘 To know the rules:  
+    <a href="https://drive.google.com/file/d/1R3xaDagFmcPotJwbUZOftKqylEHg5jiJ/view?usp=drivesdk" target="_blank">Click Here</a>
+  </div>
+</div>
+
+<script>
+// Replace with your Apps Script Web App URL
+const scriptURL = "https://script.google.com/macros/s/AKfycby-nbsZTELHUgh7iDso3mzS-62Qo7gqSAH_cpRfvge-Lv5rkw6PhLAVhuB2ANr_6IVA/exec";
+
+const form = document.getElementById("registration-form");
+const successMessage = document.getElementById("successMessage");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const regno = document.getElementById("regno").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+
+  if (regno.length !== 12) {
+    alert("❌ Register Number must be exactly 12 characters");
+    return;
+  }
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("❌ Phone Number must be exactly 10 digits");
+    return;
+  }
+
+  const formData = new FormData(form);
+  fetch(scriptURL, { method: "POST", body: formData })
+    .then(response => response.text())
+    .then(text => {
+      if(text === "Success") {
+        successMessage.style.display = "block";
+        form.reset();
+        setTimeout(() => { successMessage.style.display = "none"; }, 3000);
+      } else {
+        alert("⚠️ Submission failed: " + text);
+      }
+    })
+    .catch(error => alert("⚠️ Submission failed: " + error.message));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Editing Contest Registration</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0d0d0d;
+  color: #f0f0f0;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 750px;
+  width: 95%;
+  margin: auto;
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,255,255,0.3);
+}
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px cyan;
+  font-size: 2rem;
+}
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #262626;
+  color: white;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+input[type="submit"] {
+  background: cyan;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 25px;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  width: 100%;
+}
+input[type="submit"]:hover {
+  background: #00baba;
+}
+.links {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+.links a {
+  color: cyan;
+  text-decoration: none;
+  font-weight: bold;
+  display: block;
+  margin: 8px 0;
+}
+.links a:hover {
+  color: #00ff99;
+}
+#successMessage {
+  display: none;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Video Editing Contest Registration</h1>
+  <form id="regForm">
+
+    <label for="name1">Full Name</label>
+    <input type="text" id="name1" name="name1" required>
+
+    <label for="regno1">Register Number</label>
+    <input type="text" id="regno1" name="regno1" required>
+
+    <label for="dept1">Department</label>
+    <select id="dept1" name="dept1" required>
+      <option value="">--Select Department--</option>
+      <option>ECE</option>
+      <option>CSE</option>
+      <option>EEE</option>
+      <option>IT</option>
+      <option>CIVIL</option>
+      <option>MECH</option>
+    </select>
+
+    <label for="year1">Year</label>
+    <select id="year1" name="year1" required>
+      <option value="">--Select Year--</option>
+      <option>I</option>
+      <option>II</option>
+      <option>III</option>
+      <option>IV</option>
+    </select>
+
+    <label for="email1">Email</label>
+    <input type="email" id="email1" name="email1" required>
+
+    <label for="phone1">Phone Number</label>
+    <input type="tel" id="phone1" name="phone1" required>
+
+    <input type="submit" value="Register">
+  </form>
+
+  <div id="successMessage">✅ Registration submitted successfully!</div>
+
+  <!-- Links -->
+  <div class="links">
+    👉 Join our WhatsApp Group here:  
+    <a href="https://chat.whatsapp.com/C7TrBi6YpqkHpTTRjhz5p7?mode=ac_t" target="_blank">Click to Join</a>
+    
+    📄 To know the Rules:  
+    <a href="https://drive.google.com/file/d/1uKEUlTpNuAg4awcWcAusMWZItmT9GDFA/view?usp=drivesdk" target="_blank">Click here</a>
+  </div>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbxhDeNTp4cF0LE9DfDbTZCtwptitEYG-1c5F1OAnVgCbrdWMNjATVP9POW6ABgHjIAb/exec"; // Replace with your deployed Apps Script URL
+const form = document.getElementById("regForm");
+const successMessage = document.getElementById("successMessage");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const regno = document.getElementById("regno1").value.trim();
+  const phone = document.getElementById("phone1").value.trim();
+
+  if (regno.length !== 12) {
+    alert("❌ Register Number must be exactly 12 characters");
+    return;
+  }
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("❌ Phone Number must be exactly 10 digits");
+    return;
+  }
+
+  const formData = new FormData(form);
+
+  fetch(scriptURL, { method: "POST", body: formData })
+    .then(response => response.text())
+    .then(text => {
+      if(text === "Success") {
+        successMessage.style.display = "block";
+        form.reset();
+        setTimeout(() => { successMessage.style.display = "none"; }, 3000);
+      } else {
+        alert("⚠️ Registration failed: " + text);
+      }
+    })
+    .catch(err => {
+      console.error("Error:", err);
+      alert("⚠️ Registration failed. Please try again.");
+    });
+});
+</script>
+
+</body>
+</html>

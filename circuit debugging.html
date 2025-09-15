@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Debugging Registration</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0d0d0d;
+  color: #f0f0f0;
+}
+.container {
+  max-width: 700px;
+  width: 95%;
+  margin: 30px auto;
+  padding: 20px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,255,255,0.3);
+}
+h1 {
+  text-align: center;
+  text-shadow: 0 0 10px cyan;
+  animation: glow 2s infinite alternate;
+  font-size: 2rem;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px cyan; }
+  to { text-shadow: 0 0 20px #00ffaa, 0 0 30px cyan; }
+}
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+input, select, button {
+  width: 100%;
+  box-sizing: border-box;
+}
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+button {
+  display: block;
+  margin: 20px 0 0;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: cyan;
+  color: #000;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 5px cyan; }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px #00ffaa; }
+  100% { transform: scale(1); box-shadow: 0 0 5px cyan; }
+}
+button:hover { background: #00ffaa; }
+.links {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.links a {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.whatsapp { background: #ffeb3b; color: #000; animation: bounce 2s infinite; }
+.whatsapp:hover { background: #fdd835; }
+.rules { background: #4caf50; color: #fff; }
+.rules:hover { background: #43a047; }
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (max-width: 768px) {
+  h1 { font-size: 1.8rem; }
+  label { font-size: 0.95rem; }
+  input, select { font-size: 14px; padding: 9px; }
+  button { font-size: 15px; padding: 11px; }
+  .links { font-size: 0.9rem; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  label { font-size: 0.9rem; }
+  input, select { font-size: 13px; padding: 8px; }
+  button { font-size: 14px; padding: 10px; }
+  .links { font-size: 0.85rem; }
+  .container { padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Circuit Debugging Registration</h1>
+
+  <form id="debugForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+    <label for="regno">Register Number</label>
+    <input type="text" id="regno" name="regno" placeholder="Enter 12-digit register number" required pattern="[0-9A-Za-z]{12}">
+
+    <label for="dept">Department</label>
+    <select id="dept" name="dept" required>
+      <option value="">Select Department</option>
+      <option>ECE</option>
+      <option>CSE</option>
+      <option>EEE</option>
+      <option>IT</option>
+      <option>Civil</option>
+      <option>Mech</option>
+    </select>
+
+    <label for="year">Year</label>
+    <select id="year" name="year" required>
+      <option value="">Select Year</option>
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+      <option>4th Year</option>
+    </select>
+
+    <label for="mobile">Mobile Number</label>
+    <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" required pattern="[0-9]{10}">
+
+    <label for="email">Email ID</label>
+    <input type="email" id="email" name="email" placeholder="Enter email address" required>
+
+    <button type="submit">Submit Registration</button>
+  </form>
+
+  <div class="links">
+    <a href="https://chat.whatsapp.com/INvoKNDsUGbH3BD4WJAaUq" target="_blank" class="whatsapp">Join WhatsApp Group</a>
+    <a href="https://drive.google.com/file/d/1YEOCtb1d_ZaMaLbANaJehBAse13FT1PL/view?usp=drivesdk" target="_blank" class="rules">Click Here - View Rules</a>
+  </div>
+</div>
+
+<script>
+const debugForm = document.getElementById("debugForm");
+debugForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value.trim(),
+    regno: document.getElementById("regno").value.trim(),
+    dept: document.getElementById("dept").value,
+    year: document.getElementById("year").value,
+    mobile: document.getElementById("mobile").value.trim(),
+    email: document.getElementById("email").value.trim()
+  };
+
+  // Replace with your Google Apps Script Web App URL
+  const scriptURL = "https://script.google.com/macros/s/AKfycbzMT2osBzXK6j0MbL1429s6-VrDQINCsogd-qcZAmo_GjLUxqhjH2VVmhgM406J8_X4/exec";
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: new URLSearchParams(data)
+  })
+  .then(response => response.text())
+  .then(responseText => {
+    if(responseText === "Success") {
+      alert("✅ Registration submitted successfully!");
+      debugForm.reset();
+    } else {
+      alert("❌ Error: " + responseText);
+    }
+  })
+  .catch(error => {
+    alert("❌ Submission failed: " + error.message);
+  });
+});
+</script>
+
+</body>
+</html>

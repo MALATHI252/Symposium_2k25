@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Presentation Registration</title>
+<style>
+body { margin:0; font-family:Arial,sans-serif; background:#0d0d0d; color:#f0f0f0; }
+.container { max-width:900px; width:95%; margin:20px auto; padding:15px; background:#1a1a1a; border-radius:12px; box-shadow:0 0 20px rgba(0,255,255,0.3);}
+h1 { text-align:center; color:cyan; }
+label, select, input { display:block; width:100%; margin:5px 0; padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff; }
+fieldset { margin:15px 0; padding:10px; border:1px solid cyan; border-radius:10px;}
+button { padding:10px 20px; border:none; border-radius:10px; background:cyan; color:#000; cursor:pointer; margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Paper Presentation Registration</h1>
+  <form id="paperForm">
+    <fieldset>
+      <legend>Team Info (2 Members)</legend>
+      <label>Team Name</label>
+      <input type="text" name="teamName" required>
+
+      <h3>Participant 1</h3>
+      <input type="text" name="p1name" placeholder="Full Name" required>
+      <input type="text" name="p1reg" placeholder="12-digit Reg No" pattern="[0-9]{12}" required>
+      <select name="p1dept" required>
+        <option value="">Select Dept</option><option>ECE</option><option>CSE</option><option>EEE</option><option>IT</option><option>Civil</option><option>Mech</option>
+      </select>
+      <select name="p1year" required>
+        <option value="">Select Year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+      </select>
+      <input type="email" name="p1email" placeholder="Email" required>
+      <input type="tel" name="p1phone" placeholder="10-digit phone" pattern="[0-9]{10}" required>
+
+      <h3>Participant 2</h3>
+      <input type="text" name="p2name" placeholder="Full Name" required>
+      <input type="text" name="p2reg" placeholder="12-digit Reg No" pattern="[0-9]{12}" required>
+      <select name="p2dept" required>
+        <option value="">Select Dept</option><option>ECE</option><option>CSE</option><option>EEE</option><option>IT</option><option>Civil</option><option>Mech</option>
+      </select>
+      <select name="p2year" required>
+        <option value="">Select Year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+      </select>
+      <input type="email" name="p2email" placeholder="Email" required>
+      <input type="tel" name="p2phone" placeholder="10-digit phone" pattern="[0-9]{10}" required>
+    </fieldset>
+
+    <button type="submit">Submit Registration</button>
+  </form>
+</div>
+
+<script>
+const paperForm = document.getElementById("paperForm");
+const scriptURL = "https://script.google.com/macros/s/AKfycbzkygys0SWq9TwJboDP8qTc2mUoyYXcZtpWJsbTBoHoH_Nihm26A1_Zmjrsd4q3VDJegA/exec"; // Replace with new deployment URL
+
+paperForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(paperForm).entries());
+
+  try {
+    const response = await fetch(scriptURL, { method:"POST", body:new URLSearchParams(data) });
+    const text = await response.text();
+    setTimeout(() => {
+      if(text.trim() === "Success"){
+        alert("✅ Registration submitted successfully!");
+        paperForm.reset();
+      } else {
+        alert("❌ Error: " + text);
+      }
+    }, 200);
+  } catch(err) {
+    setTimeout(() => { alert("❌ Submission failed: " + err.message); }, 200);
+  }
+});
+</script>
+</body>
+</html>
